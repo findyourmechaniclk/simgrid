@@ -7,6 +7,10 @@ on:
       branches:
             - stable
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   build:
     runs-on: ${{ matrix.config.os }}
@@ -55,11 +59,11 @@ jobs:
         PAYLOAD: |-
           {
            "channel": "bot-office",
-           "attachments": [{
-             "color": "#FF0000",
-             "text": "Failure when building the jarfile on ${{ matrix.config.name }}! See ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}",
-             "icon": "https://cdn3.iconfinder.com/data/icons/system-basic-vol-4-1/20/icon-note-attention-alt3-512.png"
-          }]}
+           "attachments": [{\n
+             "color": "#FF0000",\n
+             "text": "Failure when building the jarfile on ${{ matrix.config.name }}! See ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}",\n
+             "icon": "https://cdn3.iconfinder.com/data/icons/system-basic-vol-4-1/20/icon-note-attention-alt3-512.png"\n
+          }]\n          }
   create_jar:
     needs: build
     runs-on: ubuntu-latest
@@ -104,11 +108,11 @@ jobs:
           PAYLOAD: |-
             {
              "channel": "bot-office",
-             "attachments": [{
-               "color": "#FF0000",
-               "text": "Failure when building the jarfile on ${{ matrix.config.name }}! See ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}",
-               "icon": "https://cdn3.iconfinder.com/data/icons/system-basic-vol-4-1/20/icon-note-attention-alt3-512.png"
-            }]}
+             "attachments": [{\n
+               "color": "#FF0000",\n
+               "text": "Failure when building the jarfile on ${{ matrix.config.name }}! See ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}",\n
+               "icon": "https://cdn3.iconfinder.com/data/icons/system-basic-vol-4-1/20/icon-note-attention-alt3-512.png"\n
+            }]\n            }
       - name: Send the success message
         if: ${{ success() }}
         uses: mattermost/action-mattermost-notify@master
@@ -118,7 +122,7 @@ jobs:
           PAYLOAD: |-
             {
              "channel": "bot-office",
-             "attachments": [{
-               "color": "#00FF00",
+             "attachments": [{\n
+               "color": "#00FF00",\n
                "text": "The jarfile built successfully on ${{ matrix.config.name }}! See ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
-            }]}
+            }]\n            }
